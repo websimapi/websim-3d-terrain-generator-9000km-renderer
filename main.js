@@ -41,3 +41,35 @@ document.getElementById('heightScale').value = config.heightScale;
 document.getElementById('detailLevel').value = config.octaves;
 document.getElementById('wireframe').checked = config.wireframe;
 
+// Add key controls for quick movement across the large terrain
+window.addEventListener('keydown', (event) => {
+  const moveSpeed = 500; // Speed in units per keypress
+  
+  switch(event.key) {
+    case 'ArrowUp':
+      renderer.camera.position.z -= moveSpeed;
+      break;
+    case 'ArrowDown':
+      renderer.camera.position.z += moveSpeed;
+      break;
+    case 'ArrowLeft':
+      renderer.camera.position.x -= moveSpeed;
+      break;
+    case 'ArrowRight':
+      renderer.camera.position.x += moveSpeed;
+      break;
+    case 'PageUp':
+      renderer.camera.position.y += moveSpeed;
+      break;
+    case 'PageDown':
+      renderer.camera.position.y -= moveSpeed;
+      break;
+  }
+  
+  renderer.controls.update();
+});
+
+// Additional UI info
+document.getElementById('info-button').addEventListener('click', () => {
+  alert('Navigation: Use mouse to rotate, scroll to zoom. Arrow keys to move. PageUp/Down for altitude.');
+});

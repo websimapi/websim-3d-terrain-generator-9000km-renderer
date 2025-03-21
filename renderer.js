@@ -23,11 +23,11 @@ export class TerrainRenderer {
     this.scene.background = new THREE.Color(0x87ceeb); // Sky color
     
     // Fog for distance effect
-    this.scene.fog = new THREE.FogExp2(0xc8e6f5, 0.00005);  // Reduced fog density for larger terrain
+    this.scene.fog = new THREE.FogExp2(0xc8e6f5, 0.000015);  // Adjusted fog density for vast terrain
     
     // Create camera
     const aspect = window.innerWidth / window.innerHeight;
-    this.camera = new THREE.PerspectiveCamera(60, aspect, 10, 50000);  // Increased far plane from 30000 to 50000
+    this.camera = new THREE.PerspectiveCamera(60, aspect, 100, config.cameraFar);
     this.camera.position.set(0, config.cameraHeight, config.cameraDistance);
     this.camera.lookAt(0, 0, 0);
     
@@ -42,9 +42,11 @@ export class TerrainRenderer {
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.05;
     this.controls.screenSpacePanning = false;
-    this.controls.minDistance = 500;  // Increased from 100 for better scale
-    this.controls.maxDistance = 20000;  // Increased from 10000 for better visibility of large terrain
+    this.controls.minDistance = 500;
+    this.controls.maxDistance = 50000;  // Increased to allow viewing the vast terrain
     this.controls.maxPolarAngle = Math.PI / 2;
+    this.controls.zoomSpeed = 2; // Faster zoom for large distances
+    this.controls.rotateSpeed = 0.5; // Smoother rotation
     
     // Add lights
     const ambientLight = new THREE.AmbientLight(0x555555);
@@ -53,6 +55,16 @@ export class TerrainRenderer {
     const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
     directionalLight.position.set(1, 1, 1).normalize();
     this.scene.add(directionalLight);
+    
+    // Add grid helper for scale reference
+    const gridHelper = new THREE.GridHelper(9000, 9, 0x0000ff, 0x808080);
+    gridHelper.position.y = -10;
+    gridHelper.rotation.x = Math.PI / 2;
+    this.scene.add(gridHelper);
+    
+    // Add axis helper
+    const axisHelper = new THREE.AxesHelper(1000);
+    this.scene.add(axisHelper);
     
     // Handle window resize
     window.addEventListener('resize', () => this.onWindowResize());
@@ -69,7 +81,7 @@ export class TerrainRenderer {
       this.terrain.material.dispose();
     }
     
-    // Create geometry
+    // Create geometry with proper scale for 9000km terrain
     const geometry = new THREE.PlaneGeometry(
       config.terrainWidth, 
       config.terrainDepth, 
@@ -129,9 +141,11 @@ export class TerrainRenderer {
     this.terrain.rotation.x = -Math.PI / 2; // Rotate to horizontal
     this.scene.add(this.terrain);
     
-    // Update display
+    // Update display with scale information
     document.getElementById('resolution').textContent = 
       `${config.segmentsX + 1}x${config.segmentsZ + 1} (${config.terrainWidth}x${config.terrainDepth} km)`;
+    document.getElementById('camera-position').textContent = 
+      `X: ${Math.round(this.camera.position.x)}, Y: ${Math.round(this.camera.position.y)}, Z: ${Math.round(this.camera.position.z)}`;
   }
   
   updateWireframe(wireframe) {
@@ -188,6 +202,12 @@ export class TerrainRenderer {
       this.frameCount = 0;
     }
     this.frameCount++;
+    
+    // Update camera position display
+    if (timestamp - this.lastFpsUpdate > 500) {
+      document.getElementById('camera-position').textContent = 
+        `X: ${Math.round(this.camera.position.x)}, Y: ${Math.round(this.camera.position.y)}, Z: ${Math.round(this.camera.position.z)}`;
+    }
     
     // Render scene
     this.renderer.render(this.scene, this.camera);

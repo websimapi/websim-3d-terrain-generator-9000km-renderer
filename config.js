@@ -12,15 +12,16 @@ export const config = {
   heightScale: 1200,
   
   // Noise parameters
-  noiseScale: 0.005,
+  noiseScale: 0.00005,
   octaves: 6,
   persistence: 0.5,
   lacunarity: 2.0,
   seed: Math.random() * 1000,
   
   // Camera settings
-  cameraHeight: 3000,
-  cameraDistance: 5000,
+  cameraHeight: 5000,
+  cameraDistance: 10000,
+  cameraFar: 100000,
   
   // Rendering settings
   wireframe: false,
