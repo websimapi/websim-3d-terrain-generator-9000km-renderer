@@ -9,18 +9,18 @@ export const config = {
   segmentsZ: 255,
   
   // Scale factors
-  heightScale: 100,
+  heightScale: 1200,
   
   // Noise parameters
-  noiseScale: 0.02,
+  noiseScale: 0.005,
   octaves: 6,
   persistence: 0.5,
   lacunarity: 2.0,
   seed: Math.random() * 1000,
   
   // Camera settings
-  cameraHeight: 1000,
-  cameraDistance: 2000,
+  cameraHeight: 3000,
+  cameraDistance: 5000,
   
   // Rendering settings
   wireframe: false,
@@ -38,4 +38,3 @@ export const config = {
   grassHeight: 0.6,
   rockHeight: 0.8
 };
-

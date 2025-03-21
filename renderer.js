@@ -23,11 +23,11 @@ export class TerrainRenderer {
     this.scene.background = new THREE.Color(0x87ceeb); // Sky color
     
     // Fog for distance effect
-    this.scene.fog = new THREE.FogExp2(0xc8e6f5, 0.0001);
+    this.scene.fog = new THREE.FogExp2(0xc8e6f5, 0.00005);  // Reduced fog density for larger terrain
     
     // Create camera
     const aspect = window.innerWidth / window.innerHeight;
-    this.camera = new THREE.PerspectiveCamera(60, aspect, 1, 30000);
+    this.camera = new THREE.PerspectiveCamera(60, aspect, 10, 50000);  // Increased far plane from 30000 to 50000
     this.camera.position.set(0, config.cameraHeight, config.cameraDistance);
     this.camera.lookAt(0, 0, 0);
     
@@ -42,8 +42,8 @@ export class TerrainRenderer {
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.05;
     this.controls.screenSpacePanning = false;
-    this.controls.minDistance = 100;
-    this.controls.maxDistance = 10000;
+    this.controls.minDistance = 500;  // Increased from 100 for better scale
+    this.controls.maxDistance = 20000;  // Increased from 10000 for better visibility of large terrain
     this.controls.maxPolarAngle = Math.PI / 2;
     
     // Add lights
@@ -193,4 +193,3 @@ export class TerrainRenderer {
     this.renderer.render(this.scene, this.camera);
   }
 }
-
